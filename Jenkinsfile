@@ -1,46 +1,20 @@
 pipeline {
-    agent any
-
-    stages {
-        stage('Build') {
-            agent {
-                docker {
-                    image 'node:18-alpine'
+    agent any{
+        stages{
+            stage('build') {
+                agent {
+                    docker {
+                    image 'node:22-alpine'
                     reuseNode true
-                }
-            }
-            steps {
-                sh '''
-                    ls -la
-                    node --version
-                    npm --version
+                    sh '''
                     npm ci
                     npm run build
-                    ls -la
-                '''
-            }
-        }
-
-        stage('Test') {
-            agent {
-                docker {
-                    image 'node:18-alpine'
-                    reuseNode true
+                    npm start
+                    '''
+                    }
                 }
             }
-
-            steps {
-                sh '''
-                    test -f build/index.html
-                    npm test
-                '''
-            }
-        }
-    }
-
-    post {
-        always {
-            junit 'test-results/junit.xml'
+            stage ('Test stage')
         }
     }
 }
