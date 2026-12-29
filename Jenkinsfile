@@ -32,5 +32,13 @@ pipeline {
                '''
             }
         }
-    }
+        stage('remove'){
+            steps {
+                sh '''
+                rm -rf build/index.html
+                touch build/index-hello.html
+                '''
+            }
+        }
+    } 
 }
