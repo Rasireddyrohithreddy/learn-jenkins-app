@@ -9,7 +9,6 @@ pipeline {
                     reuseNode true
                 }
             }
-
             steps {
                 sh '''
                     echo 'Testing Jenkins Pipeline'
@@ -17,6 +16,7 @@ pipeline {
                     node --version
                     npm ci --cache .npm
                     npm run build
+                    npm test
                 '''
             }
         }
