@@ -2,9 +2,20 @@ pipeline {
     agent any
 
     stages {
-        stage('Hello') {
+        stage('build') {
+            agent {
+                docker {
+                    image 'node:18-alpine'
+                }
+            }
+
             steps {
-                echo 'Hello world'
+                sh '''
+                    echo 'Testing Jenkins Pipeline'
+                    npm --version
+                    node --version
+                    npm test build
+                '''
             }
         }
     }
