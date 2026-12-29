@@ -9,7 +9,6 @@ pipeline {
                     sh '''
                     npm ci
                     npm run build
-                    npm start
                     '''
                     }
                 }
