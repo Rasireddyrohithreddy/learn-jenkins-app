@@ -28,7 +28,7 @@ pipeline {
                touch Students/Students_details.txt
                echo 'student 1=Rohith' >> Students/Students_details.txt
                cat Students/Students_details.txt
-               test -f Workspace/build/index.html
+               test -f build/index.html
                '''
             }
         }
