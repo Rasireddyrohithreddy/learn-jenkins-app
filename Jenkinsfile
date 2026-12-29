@@ -14,6 +14,7 @@ pipeline {
                     echo 'Testing Jenkins Pipeline'
                     npm --version
                     node --version
+                    npm ci --cache .npm
                     npm run build
                 '''
             }
