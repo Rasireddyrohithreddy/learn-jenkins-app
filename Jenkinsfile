@@ -19,5 +19,11 @@ pipeline {
                 '''
             }
         }
+        stage('test') {
+            sh '''
+            mkdir -p Students/Students_details.txt
+            echo 'student 1=Rohith' >> Students/Students_details.txt
+            '''
+        }
     }
 }
