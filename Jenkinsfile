@@ -37,6 +37,8 @@ pipeline {
                 sh '''
                 rm -rf build/index.html
                 touch build/index-hello.html
+                echo 'Hello World' >> build/index-hello.html
+                cat build/index-hello.html
                 '''
             }
         }
