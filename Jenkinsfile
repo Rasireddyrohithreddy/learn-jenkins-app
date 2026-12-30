@@ -11,36 +11,37 @@ pipeline {
             }
             steps {
                 sh '''
-                    echo 'Testing Jenkins Pipeline'
-                    npm --version
                     node --version
+                    npm --version
                     npm ci --cache .npm
                     npm run build
-                    npm test
                 '''
             }
         }
         stage('test') {
-            steps {
-               sh '''
-               rm -rf Students
-               mkdir -p Students
-               touch Students/Students_details.txt
-               echo 'student 1=Rohith' >> Students/Students_details.txt
-               cat Students/Students_details.txt
-               test -f build/index.html
-               '''
+            agent {
+                docker {
+                    image 'node:18-alpine'
+                    reuseNode true
+                }
             }
-        }
-        stage('remove'){
             steps {
                 sh '''
-                rm -rf build/index.html
-                touch build/index-hello.html
-                echo 'Hello World' >> build/index-hello.html
-                cat build/index-hello.html
+                    test -f build/index.html
+                    npm test
                 '''
             }
         }
-    } 
+        stage('extra files') {
+            steps {
+                sh '''
+                    mkdir -p Students
+                    echo 'student 1=Rohith' > Students/Students_details.txt
+                    cat Students/Students_details.txt
+                    echo 'Hello World' > build/index-hello.html
+                    cat build/index-hello.html
+                '''
+            }
+        }
+    }
 }
