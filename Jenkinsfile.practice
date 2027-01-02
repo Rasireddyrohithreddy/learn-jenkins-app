@@ -1,7 +1,24 @@
 pipeline {
     agent any
-      stages {
-        stage('build') {
+
+    environment {
+        INFO_FILE = "build-info.txt"
+    }
+
+    stages {
+        stage('Prepare') {
+            steps {
+                sh '''
+                    mkdir -p release
+                    echo "APP" > "release/$INFO_FILE"
+                    echo "Version 1" >> "release/$INFO_FILE"
+                    echo "Tested by Jenkins" >> "release/$INFO_FILE"
+                    cat "release/$INFO_FILE"
+                '''
+            }
+        }
+
+        stage('Build') {
             agent {
                 docker {
                     image 'node:18-alpine'
@@ -10,10 +27,12 @@ pipeline {
             }
             steps {
                 sh '''
-                    npm --version
+                    ls -la
                     node --version
-                    npm ci 
+                    npm --version
+                    npm ci
                     npm run build
+                    ls -la
                 '''
             }
         }
