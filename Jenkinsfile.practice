@@ -1,19 +1,19 @@
 pipeline {
     agent any
     environment {
-         Path = "Rosh"
+         child = "Rosh"
          dir = "student"
     }
     stages {
         stage('build') {
             steps {
                 sh '''
-                    mkdir -p $dir
-                    touch $dir/$Path.txt
-                    echo "Hi $Path how are you" > $dir/$Path.txt
-                    echo "Hi $Path thinnava" >>$dir/$Path.txt
-                    echo "Hi $Path nenu bagunnanu" >> $dir/$Path.txt
-                    echo "Hi $Path whatsapp?" >> $dir/$Path.txt
+                    mkdir -p student
+                    touch $dir/$child.txt
+                    echo "Hi $child how are you" > $dir/$child.txt
+                    echo "Hi $child thinnava" >>$dir/$child.txt
+                    echo "Hi $child nenu bagunnanu" >> $dir/$child.txt
+                    echo "Hi $child whatsapp?" >> $dir/$child.txt
                 '''
             }
         }
