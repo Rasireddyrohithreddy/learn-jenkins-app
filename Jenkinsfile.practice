@@ -1,17 +1,17 @@
 pipeline {
     agent any
     environment {
-        INFO_FILE = "build-info.txt"
+        INFO_FILE = "release/build-info.txt"
     }   
     stages {
         stage('Prepare') {
             steps {
                 sh '''
                     mkdir -p release
-                    echo "APP" > release/$INFO_FILE
-                    echo "Version 1" >> release/$INFO_FILE
-                    echo "Tested by Jenkins" >> release/$INFO_FILE
-                    cat release/$INFO_FILE
+                    echo "APP" > $INFO_FILE
+                    echo "Version 1" >> $INFO_FILE
+                    echo "Tested by Jenkins" >> $INFO_FILE
+                    cat $INFO_FILE
                 '''
             }
         }
