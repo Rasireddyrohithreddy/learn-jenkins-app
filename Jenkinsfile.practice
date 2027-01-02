@@ -5,11 +5,11 @@ pipeline {
             steps {
                 sh '''
                     mkdir -p student
-                    touch student/rohith.txt
-                    echo "Hi Rohith how are you" > student/rohith.txt
-                    echo "Hi Rohith thinnava" >>student/rohith.txt
-                    echo "Hi Rohith nenu bagunnanu" >> student/rohith.txt
-                    echo "Hi Rohith whatsapp?" >> student/rohith.txt
+                    touch student/surya.txt
+                    echo "Hi Surya how are you" > student/surya.txt
+                    echo "Hi Surya thinnava" >>student/surya.txt
+                    echo "Hi Surya nenu bagunnanu" >> student/surya.txt
+                    echo "Hi Surya whatsapp?" >> student/surya.txt
                 '''
             }
         }
