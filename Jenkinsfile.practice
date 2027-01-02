@@ -3,6 +3,7 @@ pipeline {
 
     environment {
         INFO_FILE = "build-info.txt"
+        npm_config_cache = ".npm"
     }
 
     stages {
