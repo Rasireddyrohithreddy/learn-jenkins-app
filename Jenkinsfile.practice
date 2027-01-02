@@ -1,20 +1,6 @@
 pipeline {
     agent any
-    environment {
-        INFO_FILE = "release/build-info.txt"
-    }   
-    stages {
-        stage('Prepare') {
-            steps {
-                sh '''
-                    mkdir -p release
-                    echo "APP" > $INFO_FILE
-                    echo "Version 1" >> $INFO_FILE
-                    echo "Tested by Jenkins" >> $INFO_FILE
-                    cat $INFO_FILE
-                '''
-            }
-        }
+      stages {
         stage('build') {
             agent {
                 docker {
