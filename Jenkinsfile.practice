@@ -8,7 +8,7 @@ pipeline {
             steps {
                 sh '''
                     mkdir -p release
-                    echo "APP" >> release/build-info.txt
+                    echo "APP" > release/build-info.txt
                     echo "Version 1" >> release/build-info.txt
                     echo "Tested by Jenkins" >> release/build-info.txt
                     cat release/build-info.txt
